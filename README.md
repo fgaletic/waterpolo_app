@@ -50,7 +50,7 @@ To get started with the application, follow these steps:
 
 ### Environment Variables
 
-To run the application, you'll need to create a `.env` file in the root of the project. You can use the `.env.example` file as a template.
+To run the application, you'll need to create a `.env` file in the `backend/` folder. You can use `backend/.env.example` as a template.
 
 Create a new file named `.env` and fill in the values for each variable. For example:
 
