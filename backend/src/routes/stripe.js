@@ -2,7 +2,10 @@ import express from 'express';
 import Product from '../models/product.js'; // Ensure the correct path to your Product model
 import Stripe from 'stripe';
 
-const stripe = new Stripe('sk_test_KM6uJqqKNdXCXgrWCU7D3yKZ'); // Initialize Stripe
+if (!process.env.STRIPE_SECRET_KEY) {
+  console.warn('STRIPE_SECRET_KEY is not set: checkout will fail until it is configured');
+}
+const stripe = new Stripe(process.env.STRIPE_SECRET_KEY ?? '');
 
 const router = express.Router();
 

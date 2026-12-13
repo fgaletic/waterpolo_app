@@ -105,7 +105,7 @@ const Cart = () => {
               <Button
                 variant="outlined"
                 color="secondary"
-                onClick={() => removeFromCart(item._id)}
+                onClick={() => removeFromCart(item._id, item.size)}
                 sx={{ marginTop: 1 }}
               >
                 Remove

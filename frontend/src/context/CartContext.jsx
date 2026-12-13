@@ -7,11 +7,18 @@ export const CartProvider = ({ children }) => {
   const [cart, setCart] = useState([]);
 
   const addToCart = (productToAdd) => {
-    setCart([...cart, productToAdd]);
+    const isSameLine = (item) => item._id === productToAdd._id && item.size === productToAdd.size;
+    if (cart.some(isSameLine)) {
+      setCart(cart.map((item) =>
+        isSameLine(item) ? { ...item, quantity: item.quantity + productToAdd.quantity } : item
+      ));
+    } else {
+      setCart([...cart, productToAdd]);
+    }
   };
 
-  const removeFromCart = (productId) => {
-    setCart(cart.filter(item => item.product._id !== productId));
+  const removeFromCart = (productId, size) => {
+    setCart(cart.filter(item => !(item._id === productId && item.size === size)));
   };
 
   return (
